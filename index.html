@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Phản Xạ HSK</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ornament ornament-left"></div>
+    <div class="ornament ornament-right"></div>
+
+    <main class="phone-frame" aria-label="Ứng dụng học tiếng Trung">
+      <section class="screen">
+        <header class="topbar">
+          <div class="tabs" role="tablist" aria-label="Chế độ học">
+            <button class="tab is-active" data-mode="vocab" role="tab" aria-selected="true">词</button>
+            <button class="tab" data-mode="dialog" role="tab" aria-selected="false">语</button>
+          </div>
+
+          <div class="controls-row">
+            <div class="select-wrap">
+              <select id="levelSelect" aria-label="Chọn cấp độ">
+                <option value="all">All</option>
+                <option value="1">HSK 1</option>
+                <option value="2">HSK 2</option>
+                <option value="3">HSK 3</option>
+                <option value="4">HSK 4</option>
+                <option value="5">HSK 5</option>
+                <option value="6">HSK 6</option>
+              </select>
+            </div>
+
+            <div class="actions">
+              <button id="prevBtn" class="icon-btn" aria-label="Câu trước">◀</button>
+              <button id="playBtn" class="icon-btn primary" aria-label="Phát hoặc tạm dừng">▶</button>
+              <button id="nextBtn" class="icon-btn" aria-label="Câu tiếp theo">▶▶</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="card">
+          <div class="pattern pattern-top"></div>
+          <div class="pattern pattern-bottom"></div>
+
+          <div class="content-wrap">
+            <div id="meaning" class="meaning" aria-live="polite"></div>
+
+            <div id="timerWrap" class="timer-wrap" aria-live="polite">
+              <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="timer-bg" cx="60" cy="60" r="52"></circle>
+                <circle id="timerProgress" class="timer-progress" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div id="timerText" class="timer-text">5</div>
+            </div>
+
+            <div id="revealWrap" class="reveal-wrap hidden" aria-live="polite">
+              <div id="hanzi" class="hanzi"></div>
+              <div id="pinyin" class="pinyin"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="bottombar">
+          <button id="autoBtn" class="chip is-on" aria-pressed="true">AUTO</button>
+          <button id="repeatBtn" class="chip" aria-pressed="false">2x</button>
+          <button id="shuffleBtn" class="chip" aria-pressed="false">随机</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
